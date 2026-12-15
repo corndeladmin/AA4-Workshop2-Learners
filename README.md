@@ -101,7 +101,7 @@ Work through your issues in priority order and decide what you'd recommend. Not 
 - a **conversation** with customers, staff, suppliers or a regulator
 - a **decision** about whether one of the AI projects should go ahead in its current form
 
-Use [`WORKSHEET.md`](WORKSHEET.md) to record your findings (copy it into Word or OneNote if that's easier).
+Use [`Worksheet.docx`](Worksheet.docx) to record your findings (copy it into Word or OneNote if that's easier).
 
 ### 4. Be ready to share
 
