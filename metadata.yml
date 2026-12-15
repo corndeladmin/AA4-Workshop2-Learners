@@ -1,0 +1,50 @@
+title: Calder Health Supplies - company database
+description_html: |-
+  <p><strong>AA4 Unit 2 workshop: data audit.</strong> This is a copy of Calder Health Supplies' main database.
+  All of the data is fictional.</p>
+  <p>Click a table to browse it. Use the column menus (the cog next to each column heading) to sort, filter
+  and <em>facet</em> (group) a column. You don't need to write SQL. If you want to, the SQL box on the
+  database page accepts SQLite queries.</p>
+  <p>Further down the database page you'll find <strong>two extracts</strong> that have been prepared for the
+  company's AI projects. Look at those too.</p>
+  <p>Read <code>README.md</code> in the repository for the scenario and your brief.</p>
+license: Synthetic training data - Corndel AA4
+databases:
+  workshop:
+    description: Copied from the live system. Table notes were written by the person who set it up.
+    tables:
+      Employee:
+        description: All staff. Used by HR, line managers and payroll.
+      Payband:
+        description: Monthly salary and annual bonus for each pay band.
+      User:
+        description: Customer accounts for the online shop.
+      Sale:
+        description: Online sales to customers.
+      Product:
+        description: Product catalogue.
+      Orders:
+        description: Purchase orders placed with suppliers.
+      Stock:
+        description: Stock held, by supplier.
+      Supplier:
+        description: Suppliers and their main contact.
+    queries:
+      recommendation_model_extract:
+        title: "AI extract 1: customer purchase history for the recommendation model"
+        description: The vendor building the personalised recommendations and offers model has asked for this extract, one row per sale.
+        sql: |-
+          select s.id as sale_id, u.username, u.dob, u.gender, p.name as product, s.amount
+          from Sale s
+          join User u on u.username = s.username
+          join Product p on p.id = s.productid
+          order by u.username
+      pay_review_extract:
+        title: "AI extract 2: staff data for the AI-assisted pay and bonus review"
+        description: HR plans to upload this to an AI tool to suggest pay band changes and flag "outliers".
+        sql: |-
+          select e.id, e.firstname, e.surname, e.dob, e.payband, b.monthlysalary, b.annualbonus,
+                 e.unionmembershipno, e.managerid, e.managerfirstname, e.managersurname
+          from Employee e
+          left join Payband b on b.id = e.payband
+          order by e.id

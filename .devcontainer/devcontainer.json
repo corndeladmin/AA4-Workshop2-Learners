@@ -1,0 +1,27 @@
+{
+  "name": "AA4 Unit 2 - data audit exercise",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [8001],
+  "portsAttributes": {
+    "8001": {
+      "label": "Data browser",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "extensions": ["mechatroner.rainbow-csv"]
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2
+  }
+}

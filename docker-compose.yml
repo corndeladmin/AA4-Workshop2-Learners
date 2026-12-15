@@ -1,0 +1,5 @@
+services:
+  databrowser:
+    build: .
+    ports:
+      - "8001:8001"
